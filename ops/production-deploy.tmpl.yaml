@@ -287,7 +287,8 @@ worker:
   extraVolumeMounts: *volMounts
   extraVolumes:
     - name: tmp
-      emptyDir: {}
+      emptyDir:
+        sizeLimit: 15Gi
   extraEnvVars: *envVars
   podSecurityContext:
     runAsUser: 1001
