@@ -84,7 +84,7 @@ RSpec.describe Hyrax::DownloadsController, type: :controller do
       expect(response).to be_successful
       expect(response.stream.to_path.to_s).to eq stored.disk_path.to_s
 
-      response.stream.close
+      response.close
       expect(File).to exist(stored.disk_path)
     end
   end
