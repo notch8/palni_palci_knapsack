@@ -1,12 +1,13 @@
-replicaCount: 7
+replicaCount: 10
 
+# One Puma process per pod uses about 1 CPU at most, so add pods rather than CPU.
 resources:
   limits:
     memory: "8Gi"
     cpu: "2"
   requests:
     memory: "4Gi"
-    cpu: "1500m"
+    cpu: "1"
 
 # Chart default path "/" does a full Solr+DB-backed page render - too slow/heavy for a health check. /healthz (okcomputer, standard Hyrax dependency) is cheap and dependency-free.
 startupProbe:
