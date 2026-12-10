@@ -508,6 +508,41 @@ extraDeploy:
                     - name: X-Sword-Host
                       value: {{ .host }}
       {{- end }}
+  # Cloudflare custom hostnames reach this origin via *.hykucommons.org, so they share the DNS-01 wildcard cert.
+  - |-
+      {{- range .Values.customDomainHosts }}
+      ---
+      apiVersion: networking.k8s.io/v1
+      kind: Ingress
+      metadata:
+        name: {{ . }}
+        labels:
+          {{- include "hyrax.labels" $ | nindent 4 }}
+        annotations:
+          nginx.org/client-max-body-size: "0"
+          nginx.org/websocket-services: {{ include "hyrax.nginx.host" $ | quote }}
+      spec:
+        ingressClassName: nginx-ingress
+        tls:
+          - hosts:
+              - {{ . }}
+            secretName: {{ include "hyrax.fullname" $ }}-tls
+        rules:
+          - host: {{ . }}
+            http:
+              paths:
+                - path: /
+                  pathType: Prefix
+                  backend:
+                    service:
+                      name: {{ include "hyrax.nginx.host" $ }}
+                      port:
+                        number: {{ $.Values.nginx.service.port }}
+      {{- end }}
+
+customDomainHosts:
+  - d-scholarship.pitt.edu
+  - mushare.marian.edu
 
 swordHosts:
   - name: sword-pittir
