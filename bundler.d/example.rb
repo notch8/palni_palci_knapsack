@@ -17,3 +17,6 @@ override_gem "riiif", "~> 2.9"
 # picks up a dependency fix ahead of hyrax-webapp's own constraint. Remove
 # once the submodule vendors a Hyku release at or past v7.2.2.
 override_gem "bulkrax", "~> 9.5.2"
+
+# OVERRIDE iiif_print 3.1.1 (hyrax-webapp's pin): 3.3.1 deletes its OCR and JP2 scratch files. Remove once the submodule locks >= 3.3.1.
+override_gem "iiif_print", "~> 3.3.1"
