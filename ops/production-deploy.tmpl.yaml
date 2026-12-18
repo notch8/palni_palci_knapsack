@@ -130,8 +130,9 @@ extraEnvVars: &envVars
     value: $GOOGLE_ANALYTICS_ID
   - name: GOOGLE_ANALYTICS_PROPERTY_ID
     value: "$GOOGLE_ANALYTICS_PROPERTY_ID"
+  # Store the service account key base64-encoded (Hyrax decodes it): raw JSON breaks this YAML and config/analytics.yml.
   - name: GOOGLE_ACCOUNT_JSON
-    value: $GOOGLE_ACCOUNT_JSON
+    value: '$GOOGLE_ACCOUNT_JSON'
   - name: GOOGLE_FONTS_KEY
     value: $GOOGLE_FONTS_KEY
   - name: GOOGLE_OAUTH_APP_NAME
