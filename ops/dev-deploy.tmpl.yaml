@@ -69,6 +69,18 @@ extraVolumeMounts: &volMounts
   - name: uploads
     mountPath: /app/samvera/hyrax-webapp/storage/files
     subPath: storage-files
+  - name: tmp
+    mountPath: /tmp
+  # Request uploads, kept off the capped /tmp by config/initializers/upload_tmpdir.rb.
+  - name: uploads
+    mountPath: /app/samvera/upload_tmp
+    subPath: upload-tmp
+
+# The pod is evicted if /tmp exceeds sizeLimit.
+extraVolumes:
+  - name: tmp
+    emptyDir:
+      sizeLimit: 15Gi
 
 ingress:
   enabled: true
@@ -247,6 +259,8 @@ extraEnvVars: &envVars
     value: user@example.com
   - name: TEST_USER_PASSWORD
     value: testing123
+  - name: UPLOAD_TMPDIR
+    value: /app/samvera/upload_tmp
   - name: VALKYRIE_ID_TYPE
     value: string
   - name: VALKYRIE_TRANSITION
@@ -262,6 +276,9 @@ worker:
       cpu: "100m"
   replicaCount: 1
   extraVolumeMounts: *volMounts
+  extraVolumes:
+    - name: tmp
+      emptyDir: {}
   extraEnvVars: *envVars
   podSecurityContext:
     runAsUser: 1001
