@@ -1,8 +1,15 @@
 # frozen_string_literal: true
 
+require 'hyku_knapsack/monitoring_middleware'
+
 module HykuKnapsack
   class Engine < ::Rails::Engine
     isolate_namespace HykuKnapsack
+
+    initializer 'hyku_knapsack.monitoring_middleware' do |app|
+      # First, so a scrape skips Rack::Attack, sessions and tenant lookup.
+      app.middleware.insert_before 0, HykuKnapsack::MonitoringMiddleware
+    end
 
     initializer 'hyku_knapsack.load_initializers', after: :load_config_initializers do
       Dir[HykuKnapsack::Engine.root.join('config', 'initializers', '*.rb')].sort.each do |initializer|
