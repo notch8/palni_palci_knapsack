@@ -13,10 +13,9 @@ ensure_gem 's3_migration', '~> 0.1.1' # utility gem for moving from EFS to S3 fo
 override_gem "willow_sword", github: "notch8/willow_sword", tag: "v0.9.2"
 override_gem "riiif", "~> 2.9"
 
-# OVERRIDE Bulkrax v9.5.1, backporting v9.5.2 (the version Hyku v7.2.2 ships):
-# picks up a dependency fix ahead of hyrax-webapp's own constraint. Remove
-# once the submodule vendors a Hyku release at or past v7.2.2.
-override_gem "bulkrax", "~> 9.5.2"
+# OVERRIDE Bulkrax 9.5.1 Gemfile version constraint: requires 9.5.3 or a later 9.5 patch.
+#   Remove once hyrax-webapp's Gemfile.lock has Bulkrax 9.5.3 or later.
+override_gem "bulkrax", "~> 9.5.3"
 
 # OVERRIDE iiif_print 3.1.1 (hyrax-webapp's pin): 3.3.1 deletes its OCR and JP2 scratch files. Remove once the submodule locks >= 3.3.1.
 override_gem "iiif_print", "~> 3.3.1"
