@@ -1,5 +1,7 @@
 # frozen_string_literal: true
 
+# OVERRIDE Hyku v7.1.0 config/initializers/session_store.rb: Covers the 1-day anonymous session expiry.
+#   Remove once samvera/hyku#3695 is released.
 RSpec.describe 'session store configuration' do
   before { skip 'REDIS_URL is not set' if ENV['REDIS_URL'].blank? }
 

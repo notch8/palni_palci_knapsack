@@ -2,7 +2,8 @@
 
 require 'action_dispatch/middleware/session/redis_store'
 
-# Gives sessions with nobody logged in the shorter `anonymous_expire_after`, so crawlers can't fill Redis.
+# OVERRIDE redis-actionpack 5.5.0 ActionDispatch::Session::RedisStore#write_session: Expires sessions with nobody logged in after `anonymous_expire_after`.
+#   Remove once samvera/hyku#3695 is released.
 class RedisSessionStore < ActionDispatch::Session::RedisStore
   def write_session(req, sid, new_session, options = {})
     options = options.to_hash

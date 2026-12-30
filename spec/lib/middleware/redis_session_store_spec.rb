@@ -2,6 +2,8 @@
 
 require HykuKnapsack::Engine.root.join('lib', 'middleware', 'redis_session_store').to_s
 
+# OVERRIDE redis-actionpack 5.5.0 ActionDispatch::Session::RedisStore#write_session: Covers the shorter expiry for sessions with nobody logged in.
+#   Remove once samvera/hyku#3695 is released.
 RSpec.describe RedisSessionStore do
   subject(:store) { described_class.new(->(_env) {}, expire_after: 180.days, anonymous_expire_after: 1.day) }
 
