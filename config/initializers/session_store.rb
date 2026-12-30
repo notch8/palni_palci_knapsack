@@ -6,7 +6,7 @@ session_options = Rails.application.config.session_options
 
 # This file loads both before and after Hyku's initializers; only Hyku's Redis store sets a url.
 if session_options&.key?(:url)
-  require_relative '../../lib/middleware/redis_session_store'
+  require HykuKnapsack::Engine.root.join('lib', 'middleware', 'redis_session_store').to_s
 
   Rails.application.config.session_store RedisSessionStore, **session_options, anonymous_expire_after: 1.day
 end
